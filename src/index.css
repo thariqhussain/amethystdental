@@ -1,0 +1,115 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Fraunces', ui-serif, Georgia, serif;
+
+  /* Brand: the gold of the Amethyst tooth mark, on warm ivory and near-black ink */
+  --color-ivory: #fbf8f1;
+  --color-sand: #f2ecdf;
+  --color-ink: #1c1b18;
+  --color-ink-soft: #2b2924;
+  --color-muted: #666054;
+  --color-gold: #c8a03a;
+  --color-gold-deep: #8a6a12;
+  --color-gold-soft: #f1e3b8;
+  --color-line: #e6dfcf;
+
+  /* Client palette (Royal Purple / White / Sunglow Gold). Added alongside the existing tokens; the hero uses these. */
+  --color-royal: #723cd6;
+  --color-mist: #f2ecfc;
+  --color-sunglow: #edb158;
+  --color-violet-ink: #231b38;
+  --color-violet-muted: #5b5275;
+  --color-lilac: #e3d8f8;
+
+  --radius-card: 1.25rem;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+  }
+  body {
+    margin: 0;
+    background: var(--color-ivory);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.015em;
+  }
+  ::selection {
+    background: var(--color-gold-soft);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-gold-deep);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@layer components {
+  /* One button pair for the whole site */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-[0.95rem] font-semibold
+      transition duration-200 ease-out will-change-transform select-none;
+  }
+  .btn:active {
+    transform: scale(0.97);
+  }
+  .btn-gold {
+    @apply bg-gold text-ink hover:bg-[#d6ae45] hover:shadow-[0_10px_30px_-10px_rgba(200,160,58,0.8)];
+  }
+  .btn-ink {
+    @apply bg-ink text-white hover:bg-ink-soft;
+  }
+  .btn-ghost {
+    @apply border border-ink/20 bg-white/60 text-ink backdrop-blur hover:border-ink/50 hover:bg-white;
+  }
+  .eyebrow {
+    @apply text-[0.78rem] font-semibold tracking-[0.18em] text-gold-deep uppercase;
+  }
+  .wrap {
+    @apply mx-auto w-full max-w-[1200px] px-5 sm:px-8;
+  }
+  .field {
+    @apply w-full rounded-xl border border-line bg-white px-4 py-3 text-[0.98rem] text-ink outline-none
+      transition placeholder:text-muted/60 focus:border-gold-deep focus:ring-4 focus:ring-gold/20;
+  }
+  .field[aria-invalid='true'] {
+    @apply border-red-600 focus:border-red-600 focus:ring-red-600/15;
+  }
+  .link-draw {
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 1.5px no-repeat;
+    transition: background-size 0.25s ease;
+  }
+  .link-draw:hover {
+    background-size: 100% 1.5px;
+  }
+}
+
+.marquee {
+  animation: marquee 46s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee {
+    animation: none;
+  }
+}
